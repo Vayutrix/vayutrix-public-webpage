@@ -235,17 +235,8 @@
       background: linear-gradient(180deg, #c8fff4 0%, #3ecfc8 42%, #1569a8 100%);
     }
 
-    .lockup {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      gap: 4.2mm;
-      padding: 6mm 7mm 6mm 8.2mm;
-    }
-
     .logo {
-      height: 17.5mm;
+      height: 16.5mm;
       width: auto;
       display: block;
       flex: none;
@@ -253,36 +244,97 @@
 
     .wordmark {
       font-weight: 700;
-      font-size: 6mm;
-      letter-spacing: 0.145em;
+      letter-spacing: 0.12em;
       line-height: 1;
-      margin-right: -0.145em;
+      margin-right: -0.12em;
     }
 
     .rule {
       width: 16mm;
       height: 0.38mm;
-      margin: 1.7mm 0 1.5mm;
       background: linear-gradient(90deg, #b8fff3, #1a78b8);
     }
 
     .site {
-      font-size: 3.15mm;
       font-weight: 600;
-      letter-spacing: 0.035em;
+      letter-spacing: 0.04em;
       color: #d7fff8;
       line-height: 1.2;
-      overflow-wrap: anywhere;
     }
 
-    .card.front.with-contact .lockup { bottom: 7mm; }
+    .card.front {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.4mm;
+      padding: 2.8mm 3.2mm 2.8mm 6.4mm;
+    }
+
+    .lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: max-content;
+      max-width: 100%;
+    }
+
+    .front-brand {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      align-self: center;
+      text-align: left;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card.front .logo { height: 16.2mm; }
+
+    .card.front .wordmark {
+      margin-top: 1.05mm;
+      font-size: 6.6mm;
+      letter-spacing: 0.07em;
+      margin-right: -0.07em;
+    }
+
+    .tagline {
+      margin-top: 1.35mm;
+      max-width: 48mm;
+      font-size: 2.45mm;
+      font-weight: 600;
+      letter-spacing: 0.015em;
+      color: #c8fff4;
+      line-height: 1.25;
+    }
+
+    .email-corner {
+      position: absolute;
+      top: 4mm;
+      right: 3.8mm;
+      z-index: 3;
+      font-size: 3.15mm;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.96);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .email-label {
+      margin-right: 1.3mm;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #c8fff4;
+    }
 
     .contact-line {
-      position: absolute;
-      left: 8.2mm;
-      right: 5mm;
-      bottom: 4.6mm;
-      font-size: 2.55mm;
+      margin-top: 0.85mm;
+      max-width: 100%;
+      font-size: 2.45mm;
       font-weight: 500;
       letter-spacing: 0.01em;
       color: rgba(255, 255, 255, 0.92);
@@ -291,50 +343,13 @@
       text-overflow: ellipsis;
     }
 
-    .card.front.personal .contact-line {
-      position: static;
-      margin-top: 1mm;
-    }
-
-    .card.front.personal {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      padding: 5.2mm 5.5mm 4.6mm 8.2mm;
-    }
-
-    .card.front.personal .identity {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-height: 0;
-    }
-
-    .p-top {
-      display: flex;
-      align-items: center;
-      gap: 2.6mm;
-    }
-
-    .p-top .logo { height: 7.6mm; }
-
-    .p-top .wordmark {
-      font-size: 3.5mm;
-      letter-spacing: 0.16em;
-      margin-right: -0.16em;
-    }
-
     .person {
-      font-size: 5mm;
       font-weight: 700;
       line-height: 1.15;
       letter-spacing: 0.005em;
     }
 
     .role {
-      margin-top: 0.8mm;
-      font-size: 2.7mm;
       font-weight: 600;
       color: #b8fff3;
       line-height: 1.25;
@@ -342,61 +357,135 @@
 
     .card.back {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 3mm;
-      padding: 4.6mm 4.4mm 4.6mm 7.6mm;
-      background-image: radial-gradient(40mm 28mm at 0% 0%, rgba(158, 236, 224, 0.12), transparent 70%);
+      align-items: stretch;
+      text-align: left;
+      padding: 3.4mm 4.4mm 3.4mm 7.6mm;
+      background-image: radial-gradient(42mm 30mm at 100% 0%, rgba(158, 236, 224, 0.14), transparent 72%);
     }
 
-    .back-copy {
+    .back-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
       min-width: 0;
+      gap: 3.2mm;
+    }
+
+    .back-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      align-self: center;
       flex: 1;
+      min-width: 0;
+    }
+
+    .card.back .logo { height: 12mm; }
+
+    .card.back .wordmark {
+      margin-top: 1.35mm;
+      font-size: 5.3mm;
+      letter-spacing: 0.1em;
+      margin-right: -0.1em;
+    }
+
+    .card.back .tagline {
+      margin-top: 1.25mm;
+      max-width: none;
+      font-size: 2.3mm;
+      white-space: nowrap;
+    }
+
+    .card.back .rule { margin: 1.6mm 0 1.4mm; }
+
+    .card.back .person { font-size: 4.2mm; }
+
+    .card.back .role {
+      margin-top: 0.7mm;
+      font-size: 2.7mm;
+    }
+
+    .card.back.solo .logo { height: 15mm; }
+
+    .card.back.solo .wordmark {
+      margin-top: 1.7mm;
+      font-size: 6.2mm;
+    }
+
+    .back-services {
+      position: relative;
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      flex: none;
+      padding-left: 3.6mm;
+    }
+
+    .back-services::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1.2mm;
+      bottom: 1.2mm;
+      width: 0.42mm;
+      background: linear-gradient(180deg, #c8fff4 0%, #3ecfc8 45%, #1569a8 100%);
+    }
+
+    .back-services ul {
+      list-style: none;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 1.15mm;
+      gap: 2.15mm;
     }
 
-    .back-copy .wordmark {
-      font-size: 3.7mm;
-      letter-spacing: 0.14em;
-      margin-right: -0.14em;
+    .back-services li {
+      position: relative;
+      padding-left: 3.3mm;
+      font-size: 2.55mm;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      color: rgba(255, 255, 255, 0.96);
     }
 
-    .back-copy .person {
-      font-size: 3.7mm;
-      margin-top: 0.4mm;
+    .back-services li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.42em;
+      width: 1.35mm;
+      height: 1.35mm;
+      border-radius: 50%;
+      background: #3ecfc8;
     }
 
-    .back-copy .role { margin-top: 0; font-size: 2.5mm; }
+    .qr-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: none;
+      width: 26mm;
+    }
 
-    .scan {
+    .qr-block .site {
       margin-top: 1.2mm;
-      font-size: 2.35mm;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #8fe7de;
-    }
-
-    .back-copy .site { font-size: 2.85mm; }
-
-    .meta {
-      font-size: 2.5mm;
-      font-weight: 500;
-      line-height: 1.25;
-      color: rgba(255, 255, 255, 0.92);
+      width: 100%;
+      font-size: 2.7mm;
+      text-align: center;
+      letter-spacing: 0.01em;
       overflow-wrap: anywhere;
     }
 
     .qr-tile {
-      width: 33.5mm;
-      height: 33.5mm;
-      flex: none;
+      position: relative;
+      width: 26mm;
+      height: 26mm;
       background: #fff;
-      border-radius: 2mm;
-      padding: 1.15mm;
+      border-radius: 1.4mm;
+      padding: 0.85mm;
     }
 
     .qr-tile svg {
@@ -404,11 +493,6 @@
       width: 100%;
       height: 100%;
     }
-
-    .card.back.dense .back-copy { gap: 0.7mm; }
-    .card.back.dense .scan { margin-top: 0.5mm; }
-    .card.back.dense .back-copy .wordmark { font-size: 3.3mm; }
-    .card.back.dense .back-copy .person { font-size: 3.35mm; }
 
     @page { size: A4 portrait; margin: 0; }
 
@@ -429,7 +513,7 @@
 <body>
   <div class="studio">
     <h1>VĀYUṬRIX</h1>
-    <p class="lead">Company card, 90 × 50 mm. The QR code opens vayutrix.com. Add a name or phone only if this card is for a person.</p>
+    <p class="lead">Company card, 90 × 50 mm. The front is left aligned, with a QR code on the right and the website under it. The back is left aligned, with services beside a vertical line on the right.</p>
     <form id="card-form" autocomplete="off">
       <label class="span2">Website
         <input id="url" type="url" value="https://vayutrix.com" />
@@ -444,7 +528,7 @@
         <input id="phone" type="tel" placeholder="Optional" />
       </label>
       <label>Email
-        <input id="email" type="email" placeholder="Optional" />
+        <input id="email" type="email" value="hello@vayutrix.com" />
       </label>
     </form>
     <div class="actions">
@@ -561,59 +645,53 @@
       return [d.phone, d.email].filter(Boolean);
     }
 
-    function front(d) {
-      if (d.name) {
-        const bits = contactBits(d);
-        const bottom = bits.length ? `<div class="contact-line">${esc(bits.join("   ·   "))}</div>` : "";
-        const role = d.role ? `<div class="role">${esc(d.role)}</div>` : "";
-        return `<article class="card front personal">
-          <div class="accent"></div>
-          <div class="p-top">
+    function front(d, svg) {
+      const email = d.email || "hello@vayutrix.com";
+      const phone = d.phone ? `<div class="contact-line">${esc(d.phone)}</div>` : "";
+      return `<article class="card front">
+        <div class="accent"></div>
+        <div class="email-corner"><span class="email-label">Email:</span>${esc(email)}</div>
+        <div class="front-brand">
+          <div class="lockup">
             <img class="logo" src="assets/vayutrix-mark.png" alt="" />
             <div class="wordmark">${WORD}</div>
           </div>
-          <div class="identity">
-            <div class="person">${esc(d.name)}</div>
-            ${role}
-          </div>
-          ${bottom}
-        </article>`;
-      }
-      const bits = contactBits(d);
-      const extra = bits.length ? " with-contact" : "";
-      const line = bits.length ? `<div class="contact-line">${esc(bits.join("   ·   "))}</div>` : "";
-      return `<article class="card front${extra}">
-        <div class="accent"></div>
-        <div class="lockup">
-          <img class="logo" src="assets/vayutrix-mark.png" alt="" />
-          <div>
-            <div class="wordmark">${WORD}</div>
-            <div class="rule"></div>
-            <div class="site">${esc(d.site)}</div>
-          </div>
+          <div class="tagline">Engineering the Digital Future</div>
+          ${phone}
         </div>
-        ${line}
+        <div class="qr-block">
+          <div class="qr-tile">${svg}</div>
+          <div class="site">${esc(d.site)}</div>
+        </div>
       </article>`;
     }
 
-    function back(d, svg) {
-      const save = d.vcard && (d.name || d.phone || d.email);
-      const scan = save ? "Scan to save" : "Scan to visit";
-      const dense = (d.name ? 1 : 0) + (d.role ? 1 : 0) + contactBits(d).length >= 3 ? " dense" : "";
+    function back(d) {
       const person = d.name ? `<div class="person">${esc(d.name)}</div>` : "";
-      const role = d.name && d.role ? `<div class="role">${esc(d.role)}</div>` : "";
-      const metas = contactBits(d).map((bit) => `<div class="meta">${esc(bit)}</div>`).join("");
-      return `<article class="card back${dense}">
+      const role = d.role ? `<div class="role">${esc(d.role)}</div>` : "";
+      const rule = (d.name || d.role) ? `<div class="rule"></div>` : "";
+      const solo = (d.name || d.role) ? "" : " solo";
+      return `<article class="card back${solo}">
         <div class="accent"></div>
-        <div class="back-copy">
-          <div class="wordmark">${WORD}</div>
-          ${person}
-          ${role}
-          <div class="scan">${scan}</div>
-          <div class="site">${esc(d.site)}</div>
-          ${metas}
+        <div class="back-main">
+          <div class="back-stack">
+            <div class="lockup">
+              <img class="logo" src="assets/vayutrix-mark.png" alt="" />
+              <div class="wordmark">${WORD}</div>
+            </div>
+            <div class="tagline">Engineering the Digital Future</div>
+            ${rule}
+            ${person}
+            ${role}
+          </div>
+          <div class="back-services">
+            <ul>
+              <li>Artificial Intelligence</li>
+              <li>Development (Mobile/Web)</li>
+              <li>Cloud Services</li>
+            </ul>
+          </div>
         </div>
-        <div class="qr-tile">${svg}</div>
       </article>`;
     }
 
@@ -629,8 +707,8 @@
       const save = d.vcard && (d.name || d.phone || d.email);
       currentPayload = save ? vcardText(d) : d.url;
       currentSvg = qrSvg(currentPayload);
-      const frontCard = front(d);
-      const backCard = back(d, currentSvg);
+      const frontCard = front(d, currentSvg);
+      const backCard = back(d);
 
       $("proof").innerHTML = slot(frontCard) + slot(backCard);
 
@@ -671,7 +749,7 @@
         $("name").value = saved.name || "";
         $("role").value = saved.role || "";
         $("phone").value = saved.phone || "";
-        $("email").value = saved.email || "";
+        $("email").value = saved.email || "hello@vayutrix.com";
         $("vcard").checked = !!saved.vcard;
       } catch (err) { /* ignore */ }
     }
