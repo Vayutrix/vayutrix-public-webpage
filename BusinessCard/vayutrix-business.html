@@ -15,6 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="assets/qrcode.js"></script>
   <script src="assets/mark-data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -488,7 +489,8 @@
       padding: 0.85mm;
     }
 
-    .qr-tile svg {
+    .qr-tile svg,
+    .qr-tile img {
       display: block;
       width: 100%;
       height: 100%;
@@ -533,13 +535,15 @@
     </form>
     <div class="actions">
       <button class="primary" type="button" id="print">Print A4 sheet</button>
+      <button type="button" id="download-front">Download front</button>
+      <button type="button" id="download-back">Download back</button>
       <button type="button" id="download-qr">Download QR</button>
       <label class="check">
         <input id="vcard" type="checkbox" />
         QR saves the contact instead of opening the website
       </label>
     </div>
-    <p class="how">Print from Chrome or Edge. Paper size A4, margins None, background graphics on. For both sides, print double-sided and flip on the short edge. Cut on the crop marks. A ready-made website QR also sits at <a href="assets/qr-vayutrix.png">assets/qr-vayutrix.png</a>.</p>
+    <p class="how">Print from Chrome or Edge. Paper size A4, margins None, background graphics on. For both sides, print double-sided and flip on the short edge. Cut on the crop marks. Download front and Download back each save a PNG of that side. A ready-made website QR also sits at <a href="assets/qr-vayutrix.png">assets/qr-vayutrix.png</a>.</p>
   </div>
 
   <div class="proof-wrap">
@@ -645,22 +649,23 @@
       return [d.phone, d.email].filter(Boolean);
     }
 
-    function front(d, svg) {
+    function front(d, qr) {
       const email = d.email || "hello@vayutrix.com";
       const phone = d.phone ? `<div class="contact-line">${esc(d.phone)}</div>` : "";
+      const mark = typeof VAYUTRIX_MARK === "string" ? VAYUTRIX_MARK : "";
       return `<article class="card front">
         <div class="accent"></div>
         <div class="email-corner"><span class="email-label">Email:</span>${esc(email)}</div>
         <div class="front-brand">
           <div class="lockup">
-            <img class="logo" src="assets/vayutrix-mark.png" alt="" />
+            <img class="logo" src="${mark}" alt="" />
             <div class="wordmark">${WORD}</div>
           </div>
           <div class="tagline">Engineering the Digital Future</div>
           ${phone}
         </div>
         <div class="qr-block">
-          <div class="qr-tile">${svg}</div>
+          <div class="qr-tile"><img class="qr-img" src="${qr}" alt="" /></div>
           <div class="site">${esc(d.site)}</div>
         </div>
       </article>`;
@@ -671,12 +676,13 @@
       const role = d.role ? `<div class="role">${esc(d.role)}</div>` : "";
       const rule = (d.name || d.role) ? `<div class="rule"></div>` : "";
       const solo = (d.name || d.role) ? "" : " solo";
+      const mark = typeof VAYUTRIX_MARK === "string" ? VAYUTRIX_MARK : "";
       return `<article class="card back${solo}">
         <div class="accent"></div>
         <div class="back-main">
           <div class="back-stack">
             <div class="lockup">
-              <img class="logo" src="assets/vayutrix-mark.png" alt="" />
+              <img class="logo" src="${mark}" alt="" />
               <div class="wordmark">${WORD}</div>
             </div>
             <div class="tagline">Engineering the Digital Future</div>
@@ -701,13 +707,91 @@
 
     let currentSvg = "";
     let currentPayload = "";
+    let renderToken = 0;
+    let markPromise = null;
 
-    function render() {
+    function loadMark() {
+      if (!markPromise) {
+        markPromise = new Promise((resolve) => {
+          if (typeof VAYUTRIX_MARK !== "string") {
+            resolve(null);
+            return;
+          }
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = VAYUTRIX_MARK;
+        });
+      }
+      return markPromise;
+    }
+
+    function roundedRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    async function qrPng(text, targetPx) {
+      let last = null;
+      for (const level of ["H", "Q", "M"]) {
+        try {
+          const qr = qrcode(0, level);
+          qr.addData(text);
+          qr.make();
+          const count = qr.getModuleCount();
+          const margin = 4;
+          const cell = Math.max(8, Math.ceil((targetPx || 640) / (count + margin * 2)));
+          const size = (count + margin * 2) * cell;
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, size, size);
+          ctx.fillStyle = "#071820";
+          for (let row = 0; row < count; row++) {
+            for (let col = 0; col < count; col++) {
+              if (qr.isDark(row, col)) {
+                ctx.fillRect((col + margin) * cell, (row + margin) * cell, cell, cell);
+              }
+            }
+          }
+          const mark = level === "H" ? await loadMark() : null;
+          if (mark) {
+            const badge = count * cell * 0.36;
+            const x = (size - badge) / 2;
+            const pad = badge * 0.10;
+            ctx.fillStyle = "#ffffff";
+            roundedRect(ctx, x, x, badge, badge, badge * 0.18);
+            ctx.fill();
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(mark, x + pad, x + pad, badge - pad * 2, badge - pad * 2);
+          }
+          return canvas.toDataURL("image/png");
+        } catch (err) {
+          last = err;
+        }
+      }
+      console.error(last);
+      return "";
+    }
+
+    async function render() {
+      const token = ++renderToken;
       const d = read();
       const save = d.vcard && (d.name || d.phone || d.email);
       currentPayload = save ? vcardText(d) : d.url;
       currentSvg = qrSvg(currentPayload);
-      const frontCard = front(d, currentSvg);
+      const qr = await qrPng(currentPayload);
+      if (token !== renderToken) return;
+      const frontCard = front(d, qr);
       const backCard = back(d);
 
       $("proof").innerHTML = slot(frontCard) + slot(backCard);
@@ -754,9 +838,81 @@
       } catch (err) { /* ignore */ }
     }
 
+    function saveBlob(blob, name) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+
+    function waitForImage(img) {
+      if (img.complete && img.naturalWidth) return Promise.resolve();
+      return new Promise((resolve) => {
+        img.onload = resolve;
+        img.onerror = resolve;
+      });
+    }
+
+    async function cardPng(card) {
+      const rect = card.getBoundingClientRect();
+      const scale = Math.max(8, Math.ceil(3840 / rect.width));
+      const host = document.createElement("div");
+      host.setAttribute("aria-hidden", "true");
+      host.style.cssText = "position:fixed;left:-200vw;top:0;pointer-events:none;";
+      const clone = card.cloneNode(true);
+      host.appendChild(clone);
+      document.body.appendChild(host);
+      try {
+        const qrImg = clone.querySelector("img.qr-img");
+        if (qrImg && currentPayload) {
+          const qrPx = Math.ceil(scale * qrImg.getBoundingClientRect().width * 2);
+          qrImg.src = await qrPng(currentPayload, Math.max(4096, qrPx));
+          await waitForImage(qrImg);
+        }
+        await Promise.all([...clone.querySelectorAll("img")].map(waitForImage));
+        const canvas = await html2canvas(clone, {
+          scale,
+          backgroundColor: "#071820",
+          useCORS: false,
+          allowTaint: false,
+          logging: false
+        });
+        const png = await new Promise((resolve, reject) => {
+          canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("empty image")), "image/png");
+        });
+        return png;
+      } finally {
+        host.remove();
+      }
+    }
+
+    async function downloadSide(side) {
+      const button = $(side === "front" ? "download-front" : "download-back");
+      const card = document.querySelector(`#proof .card.${side}`);
+      if (!card || button.disabled) return;
+      const label = button.textContent;
+      button.disabled = true;
+      button.textContent = "Preparing…";
+      try {
+        const png = await cardPng(card);
+        saveBlob(png, `vayutrix-card-${side}.png`);
+        button.textContent = label;
+      } catch (err) {
+        console.error(err);
+        button.textContent = "Could not save";
+        setTimeout(() => { button.textContent = label; }, 1600);
+      }
+      button.disabled = false;
+    }
+
     $("card-form").addEventListener("input", render);
     $("vcard").addEventListener("change", render);
     $("print").addEventListener("click", () => window.print());
+    $("download-front").addEventListener("click", () => downloadSide("front"));
+    $("download-back").addEventListener("click", () => downloadSide("back"));
     $("download-qr").addEventListener("click", () => {
       const blob = new Blob([currentSvg], { type: "image/svg+xml" });
       const a = document.createElement("a");
