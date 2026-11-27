@@ -175,7 +175,7 @@ function App() {
               <a href={l.href}>{l.label}</a>
             </li>
           ))}
-          {/* <li><a href="mailto:hello@vayutrix.com" className="nav-cta">Contact Sales</a></li> */}
+          {/* <li><a href="mailto:hello@vayutrix.com" className="nav-cta">Contact Us</a></li> */}
         </ul>
         <button
           className="hamburger"
@@ -196,7 +196,7 @@ function App() {
           </a>
         ))}
         <a href="#contact" className="m-cta">
-          Contact Sales
+          Contact Us
         </a>
       </div>
 
