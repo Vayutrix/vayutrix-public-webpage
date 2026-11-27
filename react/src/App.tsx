@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
+import { ContactSection } from './contact/ContactSection'
 import { ProductsSection } from './products/ProductsSection'
 
 function App() {
@@ -11,6 +12,7 @@ function App() {
       { href: '#capabilities', label: 'Services' },
       { href: '#product', label: 'Products' },
       { href: '#about', label: 'About' },
+      { href: '#contact', label: 'Contact' },
     ],
     [],
   )
@@ -193,7 +195,7 @@ function App() {
             {l.label}
           </a>
         ))}
-        <a href="mailto:hello@vayutrix.com" className="m-cta">
+        <a href="#contact" className="m-cta">
           Contact Sales
         </a>
       </div>
@@ -318,6 +320,8 @@ function App() {
         </div>
       </section>
 
+      <ContactSection />
+
       {/* FOOTER */}
       <footer>
         <div className="footer-inner">
@@ -376,7 +380,6 @@ function App() {
                   {l.label}
                 </a>
               ))}
-              <a href="mailto:hello@vayutrix.com">Contact</a>
             </div>
           </div>
           <div className="footer-bottom">

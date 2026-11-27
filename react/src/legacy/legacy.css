@@ -454,3 +454,83 @@ footer{
   }
   .social-btn:hover { transform: translateY(-3px); }
 }
+
+/* Contact form — uses existing tokens, buttons, and section styles */
+.contact-card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:36px 30px;
+  max-width:760px;
+  margin:0 auto;
+}
+.contact-form{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px 20px;
+}
+.contact-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.contact-field.full,.contact-hint,.contact-actions{grid-column:1 / -1}
+.contact-field label{
+  font-size:13px;font-weight:600;color:var(--dark);
+}
+.contact-field .req{color:var(--teal);margin-left:2px}
+.contact-field input,
+.contact-field textarea{
+  font-family:"Outfit",sans-serif;
+  font-size:15px;
+  color:var(--body);
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:12px 14px;
+  width:100%;
+  line-height:1.5;
+  transition:border-color .2s,box-shadow .2s;
+}
+.contact-field textarea{min-height:140px;resize:vertical}
+.contact-field input:focus,
+.contact-field textarea:focus{
+  outline:none;
+  border-color:var(--teal);
+  box-shadow:0 0 0 3px rgba(108,34,189,.12);
+}
+.contact-field input[aria-invalid="true"],
+.contact-field textarea[aria-invalid="true"]{border-color:#dc2626}
+.contact-error{font-size:12px;color:#dc2626;font-weight:500;line-height:1.4}
+.contact-hint{font-size:13px;color:var(--muted);margin-top:-6px}
+.contact-hint.contact-error{margin-top:-6px}
+.contact-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.contact-form .btn{font-family:"Outfit",sans-serif}
+.contact-form .btn:disabled{opacity:.65;cursor:not-allowed;transform:none;box-shadow:none}
+.contact-status{font-size:14px;color:var(--body);line-height:1.5}
+.contact-status.is-error{color:#dc2626}
+.contact-dialog{
+  position:fixed;
+  inset:0;
+  margin:auto;
+  width:fit-content;
+  height:fit-content;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-lg);
+  padding:28px 30px;
+  max-width:min(420px,calc(100vw - 32px));
+  background:var(--white);
+  color:var(--body);
+  font-family:"Outfit",sans-serif;
+}
+.contact-dialog::backdrop{background:rgba(17,24,39,.45)}
+.contact-dialog p{
+  font-size:15px;
+  line-height:1.6;
+  color:var(--body);
+  margin:0 0 20px;
+}
+.contact-dialog strong{font-weight:700;color:var(--dark)}
+.contact-dialog .btn{font-family:"Outfit",sans-serif}
+@media(max-width:600px){
+  .contact-form{grid-template-columns:1fr}
+  .contact-card{padding:28px 20px}
+}
