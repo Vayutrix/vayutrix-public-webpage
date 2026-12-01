@@ -383,7 +383,11 @@ function App() {
             </div>
           </div>
           <div className="footer-bottom">
-            <span>© 2026 Vayutrix Business Associates. All rights reserved.</span>
+            <span>
+              © 2026 Vayutrix. All rights reserved.
+              <br />
+              Headquartered in Chicopee, MA USA 01013
+            </span>
             <div style={{ display: 'flex', gap: '20px' }}>
               <a
                 href="#"

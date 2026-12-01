@@ -113,6 +113,8 @@ export function ContactSection() {
           <p className="section-label">Contact</p>
           <h2 className="section-title">Contact Us</h2>
           <p className="section-sub">
+            Headquartered in Chicopee, MA, USA 01013
+            <br />
             Tell us what you need. We reply at {CONTACT_EMAIL}.
           </p>
         </div>
