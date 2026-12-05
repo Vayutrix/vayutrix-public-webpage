@@ -34,7 +34,7 @@ const module: ProductModule = {
     ],
     liveUrl: 'https://penduline.vayutrix.com/',
     liveLabel: 'Try it...',
-    logo: { kind: 'image', src: '/products/pendulinevault.png' },
+    logo: { kind: 'image', src: '/products/pendulinevault.png', size: 96 },
     cardTone: 'default',
     status: { label: 'Live', tone: 'live' },
   },

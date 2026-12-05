@@ -17,13 +17,15 @@ export type Product = {
   logo?: {
     kind: 'image'
     src: string
+    /** Display size in px (default 38) */
+    size?: number
   }
   logoEmoji?: string
   /** Card background stripe: omit for default white card */
   cardTone?: 'default' | 'alt'
   status?: {
     label: string
-    tone?: 'live'
+    tone?: 'live' | 'soon'
   }
 }
 
