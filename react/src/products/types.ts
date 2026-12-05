@@ -27,7 +27,7 @@ export type Product = {
   cardTone?: 'default' | 'alt'
   status?: {
     label: string
-    tone?: 'live' | 'soon'
+    tone?: 'live' | 'soon' | 'dev'
   }
 }
 

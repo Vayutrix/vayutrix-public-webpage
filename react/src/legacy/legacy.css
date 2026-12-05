@@ -316,13 +316,20 @@ html.legal-dialog-open body{
   background:#f59e0b;
   box-shadow:0 0 0 4px rgba(245,158,11,.18);
 }
+.product-card-status.is-dev .product-card-status-dot{
+  background:#06b6d4;
+  box-shadow:0 0 0 4px rgba(6,182,212,.18);
+}
 .product-card-status-label{
   font-size:12px;
   font-weight:600;
-  white-space:nowrap;
+  white-space:normal;
+  line-height:1.2;
+  text-align:right;
 }
 .product-card-status.is-live .product-card-status-label{color:#16a34a}
 .product-card-status.is-soon .product-card-status-label{color:#b45309}
+.product-card-status.is-dev .product-card-status-label{color:#0e7490}
 .product-card-desc{
   font-size:clamp(13px,2.8vw,14px);
   color:var(--muted);

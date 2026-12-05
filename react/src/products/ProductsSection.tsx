@@ -39,10 +39,16 @@ function ProductLogo({ product: p }: { product: Product }) {
   return null
 }
 
+function statusToneClass(tone?: 'live' | 'soon' | 'dev') {
+  if (tone === 'soon') return ' is-soon'
+  if (tone === 'dev') return ' is-dev'
+  return ' is-live'
+}
+
 function ProductStatus({ product: p }: { product: Product }) {
   if (!p.status?.label) return null
   return (
-    <span className={`product-card-status${p.status.tone === 'soon' ? ' is-soon' : ' is-live'}`}>
+    <span className={`product-card-status${statusToneClass(p.status.tone)}`}>
       <span className="product-card-status-dot" aria-hidden="true" />
       <span className="product-card-status-label">{p.status.label}</span>
     </span>

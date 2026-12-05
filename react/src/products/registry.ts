@@ -6,7 +6,12 @@ const modules = import.meta.glob('./modules/*/product.ts', { eager: true }) as R
 >
 
 /** Products shown on the site. Re-enable previews by adding ids: sample-demo-alpha, sample-demo-beta, sample-demo-gamma */
-const ENABLED_PRODUCT_IDS = new Set<string>(['pendulinevault', 'property-rental-manager', 'vayubuzz'])
+const ENABLED_PRODUCT_IDS = new Set<string>([
+  'vayubuzz',
+  'residentbook',
+  'pendulinevault',
+  'property-rental-manager',
+])
 
 export function getAllProducts(): Product[] {
   const products = Object.values(modules)
