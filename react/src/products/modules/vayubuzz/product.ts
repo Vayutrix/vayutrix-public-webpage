@@ -5,6 +5,8 @@ const module: ProductModule = {
     id: 'vayubuzz',
     sortOrder: 1,
     name: 'VayuBuzz — Local Smart E‑Marketing',
+    shortDescription:
+      'Smart, low‑budget e‑marketing to help small businesses grow locally and stay in touch with customers.',
     description:
       'Coming soon for small businesses that want to grow locally and stay close to their customers. VayuBuzz delivers smart, low‑budget e‑marketing so you can boost foot traffic, run campaigns, and keep your community in the loop — without enterprise tools or enterprise cost.',
     highlights: [

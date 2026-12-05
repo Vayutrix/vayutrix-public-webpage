@@ -5,6 +5,8 @@ const module: ProductModule = {
     id: 'pendulinevault',
     sortOrder: 10,
     name: 'PendulineVault — Identity & Secrets Management',
+    shortDescription:
+      'Edge-native secrets and identity management to store, rotate, and audit API keys and credentials.',
     description:
       'A lightweight, edge-native secrets and identity management platform. PendulineVault lets teams securely store, rotate, and audit access to API keys, tokens, and credentials — all running on Cloudflare’s global edge with encryption at rest in D1 and zero-latency secret retrieval via Workers.',
     highlights: [

@@ -8,6 +8,8 @@ export type Product = {
   /** Lower sorts first */
   sortOrder?: number
   name: string
+  /** Short blurb shown on the grid card */
+  shortDescription?: string
   description: string
   highlights: string[]
   architectureLayers: ProductArchitectureLayer[]

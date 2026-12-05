@@ -5,6 +5,8 @@ const module: ProductModule = {
     id: 'property-rental-manager',
     sortOrder: 20,
     name: 'Property Rental Manager',
+    shortDescription:
+      'Track rent payments, overdue balances, and tenant history for property managers — secure and edge-native.',
     description:
       'Secure, edge-native platform for property managers to track rent payments, flag overdue balances, and audit tenant payment history. Built on Cloudflare’s global edge with encrypted data storage and role-based access for landlords and tenants.',
     highlights: [
