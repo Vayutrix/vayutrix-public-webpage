@@ -1,10 +1,13 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { ContactSection } from './contact/ContactSection'
+import { LegalDialog } from './legal/LegalDialog'
+import type { LegalDocId } from './legal/legalContent'
 import { ProductsSection } from './products/ProductsSection'
 
 function App() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [logoOk, setLogoOk] = useState(true)
+  const [legalDoc, setLegalDoc] = useState<LegalDocId | null>(null)
 
   const navLinks = useMemo(
     () => [
@@ -388,43 +391,27 @@ function App() {
               <br />
               Headquartered in Chicopee, MA USA 01013
             </span>
-            <div style={{ display: 'flex', gap: '20px' }}>
-              <a
-                href="#"
-                style={{
-                  color: '#4b5563',
-                  fontSize: '12px',
-                  transition: 'color .2s',
-                }}
-                onMouseOver={(e) => {
-                  ;(e.currentTarget as HTMLAnchorElement).style.color = '#fff'
-                }}
-                onMouseOut={(e) => {
-                  ;(e.currentTarget as HTMLAnchorElement).style.color = '#4b5563'
-                }}
+            <div className="footer-legal-links">
+              <button
+                type="button"
+                className="footer-legal-link"
+                onClick={() => setLegalDoc('privacy')}
               >
                 Privacy Policy
-              </a>
-              <a
-                href="#"
-                style={{
-                  color: '#4b5563',
-                  fontSize: '12px',
-                  transition: 'color .2s',
-                }}
-                onMouseOver={(e) => {
-                  ;(e.currentTarget as HTMLAnchorElement).style.color = '#fff'
-                }}
-                onMouseOut={(e) => {
-                  ;(e.currentTarget as HTMLAnchorElement).style.color = '#4b5563'
-                }}
+              </button>
+              <button
+                type="button"
+                className="footer-legal-link"
+                onClick={() => setLegalDoc('terms')}
               >
                 Terms of Service
-              </a>
+              </button>
             </div>
           </div>
         </div>
       </footer>
+
+      <LegalDialog docId={legalDoc} onClose={() => setLegalDoc(null)} />
 
       {/* Social sidebar — Facebook, Instagram, LinkedIn (re-enable when links are ready)
       <div className="social-sidebar">

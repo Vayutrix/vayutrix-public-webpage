@@ -238,7 +238,9 @@ nav{
   letter-spacing:.01em;
 }
 html.product-dialog-open,
-html.product-dialog-open body{
+html.product-dialog-open body,
+html.legal-dialog-open,
+html.legal-dialog-open body{
   overflow:hidden!important;
   overscroll-behavior:none;
   /* Keep page anchored — do not use position:fixed (causes jump-to-top on close). */
@@ -860,7 +862,187 @@ footer{
 }
 .contact-dialog strong{font-weight:700;color:var(--dark)}
 .contact-dialog .btn{font-family:"Outfit",sans-serif}
+
+/* Footer legal links */
+.footer-legal-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-legal-link{
+  appearance:none;
+  -webkit-appearance:none;
+  background:none;
+  border:0;
+  padding:0;
+  margin:0;
+  color:#4b5563;
+  font:inherit;
+  font-size:12px;
+  cursor:pointer;
+  transition:color .2s;
+}
+.footer-legal-link:hover,
+.footer-legal-link:focus-visible{
+  color:#fff;
+  outline:none;
+}
+
+/* Legal policy / terms dialog */
+.legal-dialog{
+  position:fixed;
+  inset:0;
+  margin:max(12px,env(safe-area-inset-top,0px)) auto;
+  width:min(720px,calc(100vw - 28px));
+  max-width:min(720px,calc(100vw - 28px));
+  max-height:min(88dvh,88vh,900px);
+  height:fit-content;
+  border:0;
+  border-radius:18px;
+  padding:0;
+  background:transparent;
+  color:var(--body);
+  font-family:"Outfit",sans-serif;
+  overflow:hidden;
+  box-shadow:none;
+}
+.legal-dialog::backdrop{
+  background:rgba(17,24,39,.5);
+  overscroll-behavior:none;
+  touch-action:none;
+}
+.legal-dialog-panel{
+  background:var(--white);
+  border-radius:18px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-lg,0 20px 50px rgba(15,23,42,.18));
+  padding:clamp(18px,3vw,28px);
+  max-height:min(88dvh,88vh,900px);
+  overflow:hidden;
+  box-sizing:border-box;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  width:100%;
+}
+.legal-dialog-close{
+  position:absolute;
+  top:12px;
+  right:12px;
+  width:40px;
+  height:40px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#fff;
+  color:var(--dark);
+  font-size:24px;
+  line-height:1;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  z-index:2;
+}
+.legal-dialog-close:hover,
+.legal-dialog-close:focus-visible{
+  border-color:rgba(108,34,189,.35);
+  outline:none;
+}
+.legal-dialog-header{
+  flex:0 0 auto;
+  padding-right:44px;
+  margin-bottom:12px;
+  min-width:0;
+}
+.legal-dialog-eyebrow{
+  margin:0 0 6px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--teal);
+}
+.legal-dialog-title{
+  margin:0 0 6px;
+  font-size:clamp(1.25rem,3.5vw,1.6rem);
+  font-weight:800;
+  color:var(--dark);
+  line-height:1.25;
+  overflow-wrap:anywhere;
+}
+.legal-dialog-meta{
+  margin:0;
+  font-size:12px;
+  color:var(--muted);
+}
+.legal-dialog-scroll{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding-right:2px;
+}
+.legal-dialog-intro,
+.legal-dialog-p,
+.legal-dialog-contact{
+  margin:0 0 12px;
+  font-size:14px;
+  line-height:1.65;
+  color:var(--body);
+  overflow-wrap:anywhere;
+}
+.legal-dialog-section{margin-bottom:16px}
+.legal-dialog-section-title{
+  margin:0 0 8px;
+  font-size:15px;
+  font-weight:700;
+  color:var(--dark);
+  line-height:1.35;
+}
+.legal-dialog-list{
+  margin:0 0 8px;
+  padding-left:1.15rem;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.legal-dialog-list li{
+  font-size:13.5px;
+  line-height:1.55;
+  color:var(--body);
+  overflow-wrap:anywhere;
+}
+.legal-dialog-contact{
+  margin-top:8px;
+  padding-top:14px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:13px;
+}
+.legal-dialog-actions{
+  flex:0 0 auto;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+  padding-top:14px;
+  border-top:1px solid var(--border);
+}
+.legal-dialog-actions .btn{font-family:"Outfit",sans-serif}
+
 @media(max-width:600px){
   .contact-form{grid-template-columns:1fr}
   .contact-card{padding:28px 20px}
+  .legal-dialog{
+    width:calc(100vw - 16px);
+    max-width:calc(100vw - 16px);
+    max-height:min(90dvh,90vh);
+    margin:max(8px,env(safe-area-inset-top,0px)) auto;
+  }
+  .legal-dialog-panel{
+    max-height:min(90dvh,90vh);
+    padding:16px 14px;
+  }
+  .legal-dialog-close{top:8px;right:8px}
+  .legal-dialog-actions{flex-direction:column}
+  .legal-dialog-actions .btn{width:100%;text-align:center;box-sizing:border-box}
+  .footer-legal-links{gap:16px}
 }
